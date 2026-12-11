@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ko"><head><meta charset="utf-8"><title>미리보기</title>
+<style>
+  html,body{margin:0;background:#20242b;}
+  body{width:1140px;padding:16px 18px 18px;}
+  .cols{display:flex;gap:22px;align-items:flex-start;}
+  .cap{font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;font-size:15px;font-weight:800;color:#f2e9d8;margin:0 0 8px;}
+  .pcwrap{width:672px;height:1030px;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.45);}
+  .pc{transform:scale(.525);transform-origin:top left;width:1280px;height:1962px;border:0;display:block;background:#fff;}
+  .mwrap{width:390px;height:900px;overflow:hidden;border-radius:14px;background:#fff;box-shadow:0 6px 18px rgba(0,0,0,.45);}
+  .m{width:390px;height:900px;border:0;display:block;background:#fff;}
+</style></head>
+<body>
+<div class="cols">
+  <div>
+    <p class="cap">PC · 1280px 화면 (3열 × 2행)</p>
+    <div class="pcwrap"><iframe class="pc" src="./index.html" scrolling="no" title="pc"></iframe></div>
+  </div>
+  <div>
+    <p class="cap">스마트폰 · 390px 화면 (2열 × 3행)</p>
+    <div class="mwrap"><iframe class="m" src="./index.html" scrolling="no" title="mobile"></iframe></div>
+  </div>
+</div>
+</body></html>
