@@ -1,24 +1,25 @@
 <!doctype html>
 <html lang="ko"><head><meta charset="utf-8"><title>미리보기</title>
 <style>
-  html,body{margin:0;background:#efe9dc;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;}
-  .sheet{padding:14px 18px 10px;}
-  .cols{display:flex;gap:20px;align-items:flex-start;}
-  .cap{font-size:15px;font-weight:800;color:#4a2f16;margin:0 0 7px;}
-  .sc{transform:scale(.555);transform-origin:top left;width:1280px;height:1620px;box-shadow:0 4px 16px rgba(60,40,15,.18);}
-  .slot{width:710px;height:899px;overflow:hidden;border-radius:8px;background:#fff;}
-  .box{width:390px;height:844px;overflow:hidden;border-radius:12px;box-shadow:0 4px 16px rgba(60,40,15,.18);background:#fff;}
+  html{background:#efe9dc;}
+  body{margin:0;width:1236px;background:#efe9dc;font-family:"Malgun Gothic","Apple SD Gothic Neo",sans-serif;}
+  .sheet{padding:10px 16px 14px;}
+  .cols{display:flex;gap:22px;align-items:flex-start;}
+  .cap{font-size:15px;font-weight:800;color:#4a2f16;margin:0 0 6px;}
+  .sc{transform:scale(.555);transform-origin:top left;width:1280px;height:1630px;}
+  .slot{width:712px;height:906px;overflow:hidden;border-radius:10px;background:#fff;box-shadow:0 4px 16px rgba(60,40,15,.20);}
+  .box{width:390px;height:846px;overflow:hidden;border-radius:12px;background:#fff;box-shadow:0 4px 16px rgba(60,40,15,.20);}
   iframe{border:0;display:block;background:#fff;}
 </style></head>
 <body><div class="sheet">
   <div class="cols">
     <div>
-      <p class="cap">PC · 1280px 화면</p>
-      <div class="slot"><div class="sc"><iframe src="./index.html" width="1280" height="1620" title="pc"></iframe></div></div>
+      <p class="cap">PC · 1280px 화면 (3열 × 2행)</p>
+      <div class="slot"><div class="sc"><iframe src="./index.html" width="1280" height="1630" scrolling="no" title="pc"></iframe></div></div>
     </div>
     <div>
       <p class="cap">스마트폰 · 390px 화면 (2열 × 3행)</p>
-      <div class="box"><iframe src="./index.html" width="390" height="844" title="mobile"></iframe></div>
+      <div class="box"><iframe src="./index.html" width="390" height="846" scrolling="no" title="mobile"></iframe></div>
     </div>
   </div>
 </div></body></html>
