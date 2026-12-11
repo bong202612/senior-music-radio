@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="30분 이상 이어지는 추억의 명곡을 버튼 하나로 듣는 노래 페이지">
+<title>🎵 추억의 명곡 라디오</title>
+<style>
+  :root{
+    --cream-1:#fdf8ec;
+    --cream-2:#f4e7cf;
+    --wood:#4a2f16;
+    --wood-soft:#6b4a26;
+    --gold:#c19a3d;
+    --gold-soft:#e8d9b5;
+    --card:#fffdf6;
+    --line:#e3d3b2;
+    --live:#c62828;
+    --live-soft:#fff1ef;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    font-family:"Pretendard","Apple SD Gothic Neo","Malgun Gothic","맑은 고딕","Noto Sans KR",sans-serif;
+    color:var(--wood);
+    background:
+      radial-gradient(1200px 500px at 50% -10%, #fffaf0 0%, rgba(255,250,240,0) 70%),
+      linear-gradient(180deg, var(--cream-1) 0%, var(--cream-2) 100%);
+    background-attachment:fixed;
+    -webkit-text-size-adjust:100%;
+    overflow-x:hidden;
+  }
+  .wrap{
+    max-width:1180px;
+    margin:0 auto;
+    padding:22px 20px 40px;
+  }
+  header.site{
+    text-align:center;
+    padding:6px 0 18px;
+  }
+  header.site h1{
+    margin:0 0 10px;
+    font-size:clamp(26px,4.2vw,40px);
+    letter-spacing:-0.5px;
+    line-height:1.25;
+    color:var(--wood);
+    text-shadow:0 2px 0 #fff;
+  }
+  header.site p.sub{
+    margin:0;
+    font-size:clamp(15px,2.4vw,19px);
+    line-height:1.5;
+    color:var(--wood-soft);
+    font-weight:600;
+  }
+  .rule{
+    width:78px;height:4px;border-radius:4px;margin:16px auto 0;
+    background:linear-gradient(90deg,var(--gold),#e6c877);
+  }
+
+  /* ---------- 플레이어 ---------- */
+  .player-card{
+    background:var(--card);
+    border:2px solid var(--line);
+    border-radius:20px;
+    padding:14px;
+    box-shadow:0 10px 24px rgba(90,63,30,.10);
+    margin:8px 0 18px;
+  }
+  .player-frame{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    background:#1c1512;
+    border-radius:14px;
+    overflow:hidden;
+  }
+  .player-frame > div,
+  .player-frame iframe{
+    position:absolute;
+    inset:0;
+    width:100% !important;
+    height:100% !important;
+    border:0;
+  }
+  .now{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    gap:10px 14px;
+    padding:14px 6px 2px;
+  }
+  .now .dot{
+    display:inline-flex;align-items:center;gap:8px;
+    font-size:clamp(14px,1.8vw,16px);
+    font-weight:700;
+    color:#8a6a2f;
+    background:#fbf1d9;
+    border:1px solid var(--gold-soft);
+    border-radius:999px;
+    padding:6px 14px;
+    white-space:nowrap;
+  }
+  .now .dot::before{
+    content:"";
+    width:10px;height:10px;border-radius:50%;
+    background:#c9b48a;
+    box-shadow:0 0 0 3px rgba(201,180,138,.25);
+  }
+  .now.live .dot{color:#8c1d18;background:var(--live-soft);border-color:#f0bdb8;}
+  .now.live .dot::before{background:var(--live);box-shadow:0 0 0 3px rgba(198,40,40,.20);}
+  .now .title{
+    font-size:clamp(19px,2.8vw,25px);
+    font-weight:800;
+    line-height:1.3;
+    letter-spacing:-0.3px;
+  }
+  .now .meta{
+    font-size:clamp(15px,2vw,17px);
+    color:var(--wood-soft);
+    font-weight:600;
+  }
+
+  /* ---------- 3x2 그리드 ---------- */
+  .grid{
+    display:grid;
+    grid-template-columns:repeat(3, minmax(0,1fr));
+    gap:18px;
+  }
+  .song{
+    display:flex;
+    flex-direction:column;
+    min-width:0;
+    padding:0;
+    text-align:left;
+    background:var(--card);
+    border:3px solid var(--line);
+    border-radius:18px;
+    overflow:hidden;
+    cursor:pointer;
+    font-family:inherit;
+    color:inherit;
+    box-shadow:0 6px 16px rgba(90,63,30,.09);
+    transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .song:hover{border-color:var(--gold);box-shadow:0 10px 22px rgba(90,63,30,.16);}
+  .song:active{transform:translateY(1px);}
+  .song:focus-visible{outline:4px solid #8a6a2f;outline-offset:3px;}
+  .song .thumb{
+    position:relative;
+    width:100%;
+    aspect-ratio:16 / 9;
+    background:#e9dfc9;
+    overflow:hidden;
+  }
+  .song .thumb img{
+    display:block;
+    width:100%;height:100%;
+    object-fit:cover;
+  }
+  .song .time-chip{
+    position:absolute;
+    right:8px;bottom:8px;
+    background:rgba(30,20,10,.82);
+    color:#fff6e2;
+    font-size:clamp(12px,1.5vw,14px);
+    font-weight:700;
+    padding:3px 9px;
+    border-radius:7px;
+    letter-spacing:0.2px;
+  }
+  .song .body{
+    padding:12px 14px 15px;
+    display:flex;
+    flex-direction:column;
+    gap:6px;
+    flex:1 1 auto;
+  }
+  .song .name{
+    font-size:clamp(17px,4.4vw,20px);
+    font-weight:800;
+    line-height:1.32;
+    letter-spacing:-0.3px;
+    color:var(--wood);
+    word-break:keep-all;
+  }
+  .song .artist{
+    font-size:clamp(14px,3.6vw,16px);
+    font-weight:600;
+    color:var(--wood-soft);
+    line-height:1.4;
+    word-break:keep-all;
+  }
+  .song .badge{
+    align-self:flex-start;
+    margin-top:2px;
+    font-size:clamp(13px,3.4vw,15px);
+    font-weight:800;
+    color:#fff;
+    background:var(--live);
+    border-radius:999px;
+    padding:5px 13px;
+    display:none;
+  }
+  .song.playing{
+    border-color:var(--live);
+    background:#fffdf9;
+    box-shadow:0 0 0 3px rgba(198,40,40,.16), 0 10px 24px rgba(198,40,40,.18);
+  }
+  .song.playing .badge{display:inline-block;}
+  .song.playing .name{color:#8c1d18;}
+
+  .notice{
+    margin:22px 0 0;
+    text-align:center;
+    font-size:clamp(14px,1.9vw,16px);
+    color:#7a5c31;
+    line-height:1.6;
+  }
+  footer.site{
+    margin-top:26px;
+    text-align:center;
+    font-size:13px;
+    color:#8b7350;
+    line-height:1.7;
+  }
+  .toast{
+    position:fixed;
+    left:50%;
+    bottom:22px;
+    transform:translate(-50%, 20px);
+    background:#3b2712;
+    color:#fff6e2;
+    padding:12px 20px;
+    border-radius:12px;
+    font-size:15px;
+    font-weight:700;
+    opacity:0;
+    pointer-events:none;
+    transition:opacity .2s ease, transform .2s ease;
+    max-width:90vw;
+    text-align:center;
+    z-index:50;
+  }
+  .toast.show{opacity:1;transform:translate(-50%,0);}
+
+  /* 세로 스마트폰: 2열 x 3행 */
+  @media (max-width:860px){
+    .grid{grid-template-columns:repeat(2, minmax(0,1fr));gap:12px;}
+    .wrap{padding:16px 14px 32px;}
+    .player-card{padding:10px;border-radius:16px;}
+    .song{border-width:2px;border-radius:14px;}
+    .song .body{padding:10px 11px 13px;gap:5px;}
+  }
+  @media (max-width:400px){
+    .wrap{padding:14px 10px 28px;}
+    .grid{gap:9px;}
+    .song .body{padding:9px 10px 12px;}
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="site">
+    <h1>🎵 추억의 명곡 라디오</h1>
+    <p class="sub">버튼을 누르면 30분 이상 끊김 없이 노래가 나옵니다</p>
+    <div class="rule"></div>
+  </header>
+
+  <section class="player-card" aria-label="노래 재생기">
+    <div class="player-frame">
+      <div id="player"></div>
+    </div>
+    <div class="now" id="nowBar">
+      <span class="dot">준비됨</span>
+      <span class="title" id="nowTitle">아래에서 듣고 싶은 노래를 골라 주세요</span>
+      <span class="meta" id="nowMeta">총 6편 · 모두 30분 이상</span>
+    </div>
+  </section>
+
+  <section class="grid" id="grid" aria-label="노래 목록"></section>
+
+  <p class="notice">광고가 나오면 화면 아래 <b>‘건너뛰기’</b>를 눌러 주세요.<br>다른 노래를 누르면 지금 나오던 노래는 바로 멈추고 새 노래가 시작됩니다.</p>
+
+  <footer class="site">
+    노래는 유튜브를 통해 재생됩니다. · 화면을 돌려도 그대로 보입니다.
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+  var SONGS = [
+    {
+      videoId: "W4JYfUcDCMU",
+      name: "나훈아 명곡 30곡",
+      artist: "가황 나훈아 · 트로트",
+      length: "1시간 39분",
+      chip: "1:39:47"
+    },
+    {
+      videoId: "umIgAmRI0Z0",
+      name: "트로트 인기차트 TOP 20",
+      artist: "목포MBC 가요센터 · 정통 트로트",
+      length: "1시간 10분",
+      chip: "1:10:40"
+    },
+    {
+      videoId: "sUyp4BO7DT4",
+      name: "사랑의 콜센타 트롯 무대",
+      artist: "미스&미스터트롯 · TV CHOSUN",
+      length: "37분",
+      chip: "37:15"
+    },
+    {
+      videoId: "Fl-BeW2_ZxQ",
+      name: "강혜연 가요무대",
+      artist: "레코드대장 · KBS 가요무대",
+      length: "37분",
+      chip: "37:03"
+    },
+    {
+      videoId: "0wJOsCLfO4s",
+      name: "7080 옛날 감성 명곡",
+      artist: "이문세 · 조용필 · 김현식 · 유재하",
+      length: "55분",
+      chip: "55:30"
+    },
+    {
+      videoId: "K3kr-rC6b6g",
+      name: "8090 명곡 모음",
+      artist: "김광석 · 유재하 · 이문세",
+      length: "44분",
+      chip: "44:22"
+    }
+  ];
+
+  var grid = document.getElementById("grid");
+  var nowBar = document.getElementById("nowBar");
+  var nowTitle = document.getElementById("nowTitle");
+  var nowMeta = document.getElementById("nowMeta");
+  var toastEl = document.getElementById("toast");
+  var player = null;
+  var apiReady = false;
+  var useFallback = false;
+  var current = -1;
+  var toastTimer = null;
+
+  function thumb(id){
+    return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
+  }
+
+  function buildGrid(){
+    SONGS.forEach(function(s, i){
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "song";
+      b.setAttribute("data-index", i);
+      b.setAttribute("aria-label", s.name + ", " + s.artist + ", " + s.length + " 재생");
+      b.innerHTML =
+        '<span class="thumb">' +
+          '<img src="' + thumb(s.videoId) + '" alt="" loading="' + (i < 2 ? "eager" : "lazy") + '" ' +
+               'onerror="this.onerror=null;this.src=\'https://i.ytimg.com/vi/' + s.videoId + '/mqdefault.jpg\';">' +
+          '<span class="time-chip">' + s.chip + '</span>' +
+        '</span>' +
+        '<span class="body">' +
+          '<span class="name">' + s.name + '</span>' +
+          '<span class="artist">' + s.artist + '</span>' +
+          '<span class="badge">재생 중 ♪</span>' +
+        '</span>';
+      b.addEventListener("click", function(){ playSong(i); });
+      grid.appendChild(b);
+    });
+  }
+
+  function setPlaying(i){
+    current = i;
+    var cards = grid.querySelectorAll(".song");
+    for (var k = 0; k < cards.length; k++){
+      cards[k].classList.toggle("playing", k === i);
+      cards[k].setAttribute("aria-pressed", k === i ? "true" : "false");
+    }
+    if (i >= 0){
+      nowBar.classList.add("live");
+      nowBar.querySelector(".dot").textContent = "지금 재생 중";
+      nowTitle.textContent = SONGS[i].name;
+      nowMeta.textContent = SONGS[i].artist + " · " + SONGS[i].length;
+    }
+  }
+
+  function showToast(msg){
+    toastEl.textContent = msg;
+    toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 4200);
+  }
+
+  function fallbackFrame(){
+    var frame = document.querySelector(".player-frame");
+    var holder = document.getElementById("player");
+    if (holder && holder.parentNode === frame){
+      var f = document.createElement("iframe");
+      f.id = "fallbackPlayer";
+      f.title = "유튜브 재생기";
+      f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
+      f.allowFullscreen = true;
+      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
+      f.src = "https://www.youtube.com/embed/" + SONGS[0].videoId + "?rel=0&playsinline=1";
+      frame.replaceChild(f, holder);
+    }
+    useFallback = true;
+  }
+
+  function playFallback(i){
+    if (!document.getElementById("fallbackPlayer")) fallbackFrame();
+    var f = document.getElementById("fallbackPlayer");
+    f.src = "https://www.youtube.com/embed/" + SONGS[i].videoId + "?autoplay=1&rel=0&playsinline=1";
+  }
+
+  function playSong(i){
+    setPlaying(i);
+    if (!useFallback && player && player.loadVideoById){
+      try{
+        player.loadVideoById(SONGS[i].videoId);
+        return;
+      }catch(e){
+        useFallback = true;
+      }
+    }
+    playFallback(i);
+  }
+
+  function onPlayerError(){
+    showToast("이 노래를 재생할 수 없습니다. 잠시 뒤 다시 눌러 주세요.");
+  }
+
+  window.onYouTubeIframeAPIReady = function(){
+    apiReady = true;
+    player = new YT.Player("player", {
+      width: "100%",
+      height: "100%",
+      videoId: SONGS[0].videoId,
+      playerVars: {
+        rel: 0,
+        playsinline: 1,
+        modestbranding: 1,
+        origin: window.location.origin
+      },
+      events: {
+        onError: onPlayerError
+      }
+    });
+  };
+
+  buildGrid();
+
+  var tag = document.createElement("script");
+  tag.src = "https://www.youtube.com/iframe_api";
+  document.head.appendChild(tag);
+
+  // 유튜브 스크립트가 막힌 환경에서는 기본 iframe 방식으로 넘어간다.
+  setTimeout(function(){
+    if (!apiReady && !useFallback){
+      fallbackFrame();
+      if (current >= 0) playFallback(current);
+    }
+  }, 7000);
+
+  window.addEventListener("error", function(e){
+    if (!apiReady && !useFallback && e && e.target && String(e.target.src || "").indexOf("iframe_api") > -1){
+      fallbackFrame();
+    }
+  }, true);
+</script>
+</body>
+</html>
