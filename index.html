@@ -37,7 +37,7 @@
   }
   header.site{
     text-align:center;
-    padding:6px 0 18px;
+    padding:6px 0 14px;
   }
   header.site h1{
     margin:0 0 10px;
@@ -59,6 +59,49 @@
     background:linear-gradient(90deg,var(--gold),#e6c877);
   }
 
+  /* ---------- 유튜브 로그인 안내 ---------- */
+  .login-bar{
+    display:flex;
+    flex-wrap:wrap;
+    align-items:center;
+    justify-content:center;
+    gap:8px 16px;
+    margin:14px auto 0;
+    padding:12px 16px;
+    max-width:760px;
+    background:#fffdf7;
+    border:2px dashed var(--gold-soft);
+    border-radius:14px;
+  }
+  .login-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:8px;
+    text-decoration:none;
+    font-family:inherit;
+    font-size:clamp(15px,2.1vw,17px);
+    font-weight:800;
+    color:#fffdf6;
+    background:linear-gradient(180deg,#7b5a2b,#5a3e19);
+    border:2px solid #3f2a10;
+    border-radius:999px;
+    padding:11px 20px;
+    box-shadow:0 4px 0 #3f2a10, 0 8px 16px rgba(90,63,30,.18);
+    white-space:nowrap;
+    transition:transform .12s ease, box-shadow .12s ease;
+  }
+  .login-btn:hover{transform:translateY(-1px);box-shadow:0 5px 0 #3f2a10, 0 10px 20px rgba(90,63,30,.22);}
+  .login-btn:active{transform:translateY(2px);box-shadow:0 2px 0 #3f2a10;}
+  .login-note{
+    margin:0;
+    font-size:clamp(13px,1.8vw,15px);
+    line-height:1.5;
+    color:#7a5c31;
+    font-weight:600;
+    text-align:center;
+  }
+  .login-note b{color:#5a3e19;}
+
   /* ---------- 플레이어 ---------- */
   .player-card{
     background:var(--card);
@@ -66,7 +109,7 @@
     border-radius:20px;
     padding:14px;
     box-shadow:0 10px 24px rgba(90,63,30,.10);
-    margin:8px 0 18px;
+    margin:18px 0 14px;
   }
   .player-frame{
     position:relative;
@@ -122,6 +165,66 @@
     font-weight:600;
   }
 
+  /* ---------- 새로고침(다른 노래 보기) ---------- */
+  .refresh-bar{
+    text-align:center;
+    margin:0 0 20px;
+  }
+  .refresh-btn{
+    display:inline-flex;
+    align-items:center;
+    gap:14px;
+    width:100%;
+    max-width:620px;
+    justify-content:center;
+    font-family:inherit;
+    color:#fffdf6;
+    background:linear-gradient(180deg,#d4a537,#b9862a);
+    border:3px solid #8a6317;
+    border-radius:18px;
+    padding:16px 22px;
+    cursor:pointer;
+    box-shadow:0 6px 0 #8a6317, 0 12px 24px rgba(120,85,25,.25);
+    transition:transform .12s ease, box-shadow .12s ease, filter .12s ease;
+    -webkit-tap-highlight-color:transparent;
+  }
+  .refresh-btn:hover{filter:brightness(1.04);transform:translateY(-1px);box-shadow:0 7px 0 #8a6317, 0 14px 26px rgba(120,85,25,.28);}
+  .refresh-btn:active{transform:translateY(4px);box-shadow:0 2px 0 #8a6317, 0 6px 14px rgba(120,85,25,.22);}
+  .refresh-btn:focus-visible{outline:4px solid #5a3e19;outline-offset:4px;}
+  .refresh-btn .rb-ico{
+    font-size:clamp(26px,3.6vw,32px);
+    line-height:1;
+    display:inline-block;
+    transition:transform .5s ease;
+  }
+  .refresh-btn.spin .rb-ico{transform:rotate(360deg);}
+  .refresh-btn .rb-text{
+    display:flex;
+    flex-direction:column;
+    align-items:flex-start;
+    gap:2px;
+    text-align:left;
+  }
+  .refresh-btn .rb-main{
+    font-size:clamp(20px,2.8vw,24px);
+    font-weight:900;
+    letter-spacing:-0.3px;
+    text-shadow:0 1px 0 rgba(90,63,20,.45);
+  }
+  .refresh-btn .rb-sub{
+    font-size:clamp(13px,1.8vw,15px);
+    font-weight:700;
+    color:#fff8e4;
+    opacity:.95;
+  }
+  .refresh-note{
+    margin:10px 0 0;
+    font-size:clamp(13px,1.8vw,15px);
+    font-weight:600;
+    color:#7a5c31;
+    line-height:1.5;
+  }
+
   /* ---------- 3x2 그리드 ---------- */
   .grid{
     display:grid;
@@ -144,6 +247,11 @@
     box-shadow:0 6px 16px rgba(90,63,30,.09);
     transition:transform .12s ease, box-shadow .12s ease, border-color .12s ease;
     -webkit-tap-highlight-color:transparent;
+    animation:cardIn .28s ease both;
+  }
+  @keyframes cardIn{
+    from{opacity:0;transform:translateY(8px);}
+    to{opacity:1;transform:translateY(0);}
   }
   .song:hover{border-color:var(--gold);box-shadow:0 10px 22px rgba(90,63,30,.16);}
   .song:active{transform:translateY(1px);}
@@ -233,10 +341,10 @@
     transform:translate(-50%, 20px);
     background:#3b2712;
     color:#fff6e2;
-    padding:12px 20px;
+    padding:14px 24px;
     border-radius:12px;
-    font-size:15px;
-    font-weight:700;
+    font-size:clamp(15px,2vw,17px);
+    font-weight:800;
     opacity:0;
     pointer-events:none;
     transition:opacity .2s ease, transform .2s ease;
@@ -253,6 +361,8 @@
     .player-card{padding:10px;border-radius:16px;}
     .song{border-width:2px;border-radius:14px;}
     .song .body{padding:10px 11px 13px;gap:5px;}
+    .refresh-btn{padding:14px 16px;gap:10px;}
+    .login-bar{padding:10px 12px;}
   }
   @media (max-width:400px){
     .wrap{padding:14px 10px 28px;}
@@ -268,6 +378,13 @@
     <h1>🎵 추억의 명곡 라디오</h1>
     <p class="sub">버튼을 누르면 30분 이상 끊김 없이 노래가 나옵니다</p>
     <div class="rule"></div>
+
+    <div class="login-bar">
+      <a class="login-btn" id="loginBtn"
+         href="https://accounts.google.com/ServiceLogin?service=youtube&amp;continue=https%3A%2F%2Fwww.youtube.com%2F"
+         target="_blank" rel="noopener noreferrer">🔑 유튜브 로그인 (광고 없이 듣기)</a>
+      <p class="login-note">사무실 PC에서 한 번 로그인한 뒤 이 화면을 <b>새로고침(F5)</b>하시면 광고 없이 재생됩니다.<br>유튜브 프리미엄 계정으로 로그인해 주세요.</p>
+    </div>
   </header>
 
   <section class="player-card" aria-label="노래 재생기">
@@ -277,8 +394,19 @@
     <div class="now" id="nowBar">
       <span class="dot">준비됨</span>
       <span class="title" id="nowTitle">아래에서 듣고 싶은 노래를 골라 주세요</span>
-      <span class="meta" id="nowMeta">총 6편 · 모두 30분 이상</span>
+      <span class="meta" id="nowMeta">총 24편 중 6편 · 모두 30분 이상</span>
     </div>
+  </section>
+
+  <section class="refresh-bar" aria-label="다른 노래 보기">
+    <button type="button" class="refresh-btn" id="refreshBtn">
+      <span class="rb-ico" aria-hidden="true">🔄</span>
+      <span class="rb-text">
+        <span class="rb-main">다른 노래 보기</span>
+        <span class="rb-sub">누르면 새 노래 6편으로 바뀝니다</span>
+      </span>
+    </button>
+    <p class="refresh-note">지금 나오는 노래는 끊기지 않고 그대로 이어집니다. 새 카드를 누르면 바로 바뀝니다.</p>
   </section>
 
   <section class="grid" id="grid" aria-label="노래 목록"></section>
@@ -290,75 +418,73 @@
   </footer>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
   var SONGS = [
-    {
-      videoId: "W4JYfUcDCMU",
-      name: "나훈아 명곡 30곡",
-      artist: "가황 나훈아 · 트로트",
-      length: "1시간 39분",
-      chip: "1:39:47"
-    },
-    {
-      videoId: "umIgAmRI0Z0",
-      name: "트로트 인기차트 TOP 20",
-      artist: "목포MBC 가요센터 · 정통 트로트",
-      length: "1시간 10분",
-      chip: "1:10:41"
-    },
-    {
-      videoId: "sUyp4BO7DT4",
-      name: "사랑의 콜센타 트롯 무대",
-      artist: "미스&미스터트롯 · TV CHOSUN",
-      length: "37분",
-      chip: "37:16"
-    },
-    {
-      videoId: "Fl-BeW2_ZxQ",
-      name: "강혜연 가요무대",
-      artist: "레코드대장 · KBS 가요무대",
-      length: "37분",
-      chip: "37:03"
-    },
-    {
-      videoId: "0wJOsCLfO4s",
-      name: "7080 옛날 감성 명곡",
-      artist: "이문세 · 조용필 · 김현식 · 유재하",
-      length: "55분",
-      chip: "55:30"
-    },
-    {
-      videoId: "K3kr-rC6b6g",
-      name: "8090 명곡 모음",
-      artist: "김광석 · 유재하 · 이문세",
-      length: "44분",
-      chip: "44:22"
-    }
+    { videoId:"W4JYfUcDCMU", name:"나훈아 명곡 30곡", artist:"가황 나훈아 · 트로트", length:"1시간 39분", chip:"1:39:47" },
+    { videoId:"umIgAmRI0Z0", name:"트로트 인기차트 TOP 20", artist:"목포MBC 가요센터 · 정통 트로트", length:"1시간 10분", chip:"1:10:41" },
+    { videoId:"sUyp4BO7DT4", name:"사랑의 콜센타 트롯 무대", artist:"미스&미스터트롯 · TV CHOSUN", length:"37분", chip:"37:16" },
+    { videoId:"Fl-BeW2_ZxQ", name:"강혜연 가요무대", artist:"레코드대장 · KBS 가요무대", length:"37분", chip:"37:03" },
+    { videoId:"0wJOsCLfO4s", name:"7080 옛날 감성 명곡", artist:"이문세 · 조용필 · 김현식 · 유재하", length:"55분", chip:"55:30" },
+    { videoId:"K3kr-rC6b6g", name:"8090 명곡 모음", artist:"김광석 · 유재하 · 이문세", length:"44분", chip:"44:22" },
+
+    { videoId:"Xf6evJE7vcw", name:"남진 노래 모음", artist:"남진 · KBS 가요톱10", length:"1시간 10분", chip:"1:10:21" },
+    { videoId:"WwSGzC-enf0", name:"주현미 노래 모음", artist:"주현미 · KBS 가요톱10", length:"1시간 22분", chip:"1:22:58" },
+    { videoId:"CUNkV1slPnE", name:"장윤정 노래 모음", artist:"장윤정 · KBS 가요톱10", length:"1시간 23분", chip:"1:23:54" },
+    { videoId:"TpKRBKiHKcY", name:"혜은이 노래 모음", artist:"혜은이 · KBS 가요톱10", length:"1시간 15분", chip:"1:15:52" },
+    { videoId:"BTlKbjdqzUI", name:"이미자 노래인생 50년", artist:"이미자 · KBS 가요무대", length:"1시간 28분", chip:"1:28:51" },
+    { videoId:"BLvlldNPUdE", name:"이미자 35주년 콘서트", artist:"이미자 · 울산MBC", length:"50분", chip:"50:40" },
+    { videoId:"j9ARR_63NmQ", name:"진성 무대 열창 모음", artist:"진성 · KBS 가요무대", length:"1시간 1분", chip:"1:01:22" },
+    { videoId:"ukbX6sF3qw8", name:"김연자 1시간 연속듣기", artist:"김연자 · 목포MBC 가요센터", length:"1시간 4분", chip:"1:04:24" },
+    { videoId:"Ztz6GWaTJHc", name:"태진아·송대관 히트곡", artist:"목포MBC 가요센터 · 트로트", length:"43분", chip:"43:19" },
+    { videoId:"5olxivhixo4", name:"가요무대 30주년 특집", artist:"KBS 가요무대", length:"1시간 39분", chip:"1:39:19" },
+    { videoId:"elp0hiGge8o", name:"가요무대 1000회 특집", artist:"KBS 가요무대 · 트로트 스타 총출동", length:"1시간 28분", chip:"1:28:28" },
+    { videoId:"e-gvN91GqIo", name:"가요무대 애창곡 베스트 50", artist:"KBS 가요무대", length:"58분", chip:"58:02" },
+    { videoId:"A46adNi9XgE", name:"가요무대 100회 특집", artist:"KBS 가요무대 · 옛 명가수", length:"1시간 12분", chip:"1:12:58" },
+    { videoId:"t065scxtqRc", name:"가요무대 설특집 몰아보기", artist:"KBS StarTV · 가요무대", length:"4시간 3분", chip:"4:03:52" },
+    { videoId:"5WN1T4nQSL0", name:"베스트 트로트 35곡", artist:"목포MBC 가요센터", length:"1시간 56분", chip:"1:56:28" },
+    { videoId:"Zndri9ckINg", name:"트로트 노래 모음 4시간", artist:"안동MBC MUSIC · 광고 없는 무대", length:"4시간 15분", chip:"4:15:45" },
+    { videoId:"iuDDKeuTeCw", name:"조용필 40주년 콘서트", artist:"조용필 · YPC 플레이리스트", length:"1시간 58분", chip:"1:58:31" },
+    { videoId:"QlYamlgcNx0", name:"8090 감성 플레이리스트", artist:"DanalEntertainment · 8090 명곡", length:"1시간 51분", chip:"1:51:32" }
   ];
 
+  var SHOW = 6;
   var grid = document.getElementById("grid");
   var nowBar = document.getElementById("nowBar");
   var nowTitle = document.getElementById("nowTitle");
   var nowMeta = document.getElementById("nowMeta");
+  var nowDot = nowBar.querySelector(".dot");
   var toastEl = document.getElementById("toast");
+  var refreshBtn = document.getElementById("refreshBtn");
   var player = null;
   var apiReady = false;
   var useFallback = false;
-  var current = -1;
+  var displayed = [];
+  var playingVideoId = null;
   var toastTimer = null;
 
   function thumb(id){
     return "https://i.ytimg.com/vi/" + id + "/hqdefault.jpg";
   }
 
-  function buildGrid(){
-    SONGS.forEach(function(s, i){
+  function shuffled(list){
+    var a = list.slice();
+    for (var i = a.length - 1; i > 0; i--){
+      var j = Math.floor(Math.random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  function renderGrid(){
+    grid.innerHTML = "";
+    displayed.forEach(function(s, i){
       var b = document.createElement("button");
       b.type = "button";
       b.className = "song";
-      b.setAttribute("data-index", i);
+      b.setAttribute("data-vid", s.videoId);
+      b.style.animationDelay = (i * 40) + "ms";
       b.setAttribute("aria-label", s.name + ", " + s.artist + ", " + s.length + " 재생");
       b.innerHTML =
         '<span class="thumb">' +
@@ -374,20 +500,34 @@
       b.addEventListener("click", function(){ playSong(i); });
       grid.appendChild(b);
     });
+    markPlaying();
   }
 
-  function setPlaying(i){
-    current = i;
+  function markPlaying(){
     var cards = grid.querySelectorAll(".song");
     for (var k = 0; k < cards.length; k++){
-      cards[k].classList.toggle("playing", k === i);
-      cards[k].setAttribute("aria-pressed", k === i ? "true" : "false");
+      var on = cards[k].getAttribute("data-vid") === playingVideoId;
+      cards[k].classList.toggle("playing", on);
+      cards[k].setAttribute("aria-pressed", on ? "true" : "false");
     }
-    if (i >= 0){
-      nowBar.classList.add("live");
-      nowBar.querySelector(".dot").textContent = "지금 재생 중";
-      nowTitle.textContent = SONGS[i].name;
-      nowMeta.textContent = SONGS[i].artist + " · " + SONGS[i].length;
+  }
+
+  function setNow(song){
+    nowBar.classList.add("live");
+    nowDot.textContent = "지금 재생 중";
+    nowTitle.textContent = song.name;
+    nowMeta.textContent = song.artist + " · " + song.length;
+  }
+
+  function setIdle(song){
+    nowBar.classList.remove("live");
+    nowDot.textContent = "준비됨";
+    if (song){
+      nowTitle.textContent = song.name;
+      nowMeta.textContent = song.artist + " · " + song.length + " (카드를 누르면 시작합니다)";
+    } else {
+      nowTitle.textContent = "아래에서 듣고 싶은 노래를 골라 주세요";
+      nowMeta.textContent = "총 " + SONGS.length + "편 중 " + displayed.length + "편 · 모두 30분 이상";
     }
   }
 
@@ -395,7 +535,7 @@
     toastEl.textContent = msg;
     toastEl.classList.add("show");
     clearTimeout(toastTimer);
-    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 4200);
+    toastTimer = setTimeout(function(){ toastEl.classList.remove("show"); }, 3200);
   }
 
   function fallbackFrame(){
@@ -407,34 +547,65 @@
       f.title = "유튜브 재생기";
       f.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share";
       f.allowFullscreen = true;
-      f.setAttribute("referrerpolicy", "strict-origin-when-cross-origin");
-      f.src = "https://www.youtube.com/embed/" + SONGS[0].videoId + "?rel=0&playsinline=1";
+      f.setAttribute("referrerpolicy", "origin-when-cross-origin");
+      f.src = "https://www.youtube.com/embed/" + (displayed[0] ? displayed[0].videoId : SONGS[0].videoId) + "?rel=0&playsinline=1";
       frame.replaceChild(f, holder);
     }
     useFallback = true;
   }
 
-  function playFallback(i){
+  function playFallback(id){
     if (!document.getElementById("fallbackPlayer")) fallbackFrame();
     var f = document.getElementById("fallbackPlayer");
-    f.src = "https://www.youtube.com/embed/" + SONGS[i].videoId + "?autoplay=1&rel=0&playsinline=1";
+    f.src = "https://www.youtube.com/embed/" + id + "?autoplay=1&rel=0&playsinline=1";
   }
 
   function playSong(i){
-    setPlaying(i);
+    var song = displayed[i];
+    if (!song) return;
+    playingVideoId = song.videoId;
+    markPlaying();
+    setNow(song);
     if (!useFallback && player && player.loadVideoById){
       try{
-        player.loadVideoById(SONGS[i].videoId);
+        player.loadVideoById(song.videoId);
         return;
       }catch(e){
         useFallback = true;
       }
     }
-    playFallback(i);
+    playFallback(song.videoId);
+  }
+
+  function refreshSongs(){
+    var shown = displayed.map(function(s){ return s.videoId; });
+    var rest = SONGS.filter(function(s){ return shown.indexOf(s.videoId) < 0; });
+    var pick = shuffled(rest).slice(0, SHOW);
+    if (pick.length < SHOW){
+      pick = pick.concat(shuffled(SONGS).slice(0, SHOW - pick.length));
+    }
+    displayed = pick;
+    renderGrid();
+
+    var wasPlaying = !!playingVideoId;
+    if (!wasPlaying){
+      var first = displayed[0];
+      if (!useFallback && player && player.cueVideoById){
+        try{ player.cueVideoById(first.videoId); }catch(e){ useFallback = true; }
+      } else if (useFallback){
+        var f = document.getElementById("fallbackPlayer");
+        if (f) f.src = "https://www.youtube.com/embed/" + first.videoId + "?rel=0&playsinline=1";
+      }
+      setIdle(first);
+    }
+    showToast("새로운 노래 6편으로 바꿨어요!");
+
+    refreshBtn.classList.add("spin");
+    setTimeout(function(){ refreshBtn.classList.remove("spin"); }, 520);
   }
 
   function onPlayerError(){
-    showToast("이 노래를 재생할 수 없습니다. 잠시 뒤 다시 눌러 주세요.");
+    showToast("이 노래를 재생할 수 없습니다. 다른 노래를 눌러 주세요.");
   }
 
   window.onYouTubeIframeAPIReady = function(){
@@ -442,7 +613,7 @@
     player = new YT.Player("player", {
       width: "100%",
       height: "100%",
-      videoId: SONGS[0].videoId,
+      videoId: displayed[0].videoId,
       playerVars: {
         rel: 0,
         playsinline: 1,
@@ -455,7 +626,10 @@
     });
   };
 
-  buildGrid();
+  displayed = SONGS.slice(0, SHOW);
+  renderGrid();
+  setIdle(null);
+  refreshBtn.addEventListener("click", refreshSongs);
 
   var tag = document.createElement("script");
   tag.src = "https://www.youtube.com/iframe_api";
@@ -465,7 +639,6 @@
   setTimeout(function(){
     if (!apiReady && !useFallback){
       fallbackFrame();
-      if (current >= 0) playFallback(current);
     }
   }, 7000);
 
