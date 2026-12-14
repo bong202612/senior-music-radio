@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="30분 이상 이어지는 추억의 명곡을 버튼 하나로 듣는 노래 페이지">
+<meta name="description" content="30분 이상 이어지는 추억의 명곡을 버튼 하나로 듣는 노래 페이지 (라이브 없는 정규 음원)">
 <title>🎵 추억의 명곡 라디오</title>
 <style>
   :root{
@@ -314,58 +314,65 @@
 
 <script>
   var SONGS = [
+
     /* 트로트 */
-    { videoId:"W4JYfUcDCMU", genre:"트로트", name:"나훈아 명곡 30곡", chip:"1:39:47" },
-    { videoId:"umIgAmRI0Z0", genre:"트로트", name:"트로트 인기차트 TOP 20", chip:"1:10:41" },
-    { videoId:"sUyp4BO7DT4", genre:"트로트", name:"사랑의 콜센타 트롯 무대", chip:"37:16" },
-    { videoId:"Xf6evJE7vcw", genre:"트로트", name:"남진 노래 모음", chip:"1:10:21" },
-    { videoId:"WwSGzC-enf0", genre:"트로트", name:"주현미 노래 모음", chip:"1:22:58" },
-    { videoId:"CUNkV1slPnE", genre:"트로트", name:"장윤정 무대 모음", chip:"1:23:54" },
-    { videoId:"j9ARR_63NmQ", genre:"트로트", name:"진성 무대 열창 모음", chip:"1:01:22" },
-    { videoId:"ukbX6sF3qw8", genre:"트로트", name:"김연자 1시간 연속듣기", chip:"1:04:24" },
-    { videoId:"Ztz6GWaTJHc", genre:"트로트", name:"태진아·송대관 히트곡", chip:"43:19" },
-    { videoId:"5WN1T4nQSL0", genre:"트로트", name:"베스트 트로트 35곡", chip:"1:56:28" },
-    { videoId:"Zndri9ckINg", genre:"트로트", name:"트로트 4시간 연속", chip:"4:15:45" },
+    { videoId:"PjFInqnvatA", genre:"트로트", name:"나훈아 오리지널 19곡", chip:"57:34" },
+    { videoId:"So6ZrQI9oDU", genre:"트로트", name:"김수희 골든 히트 14곡", chip:"47:46" },
+    { videoId:"3fu3tHMYerA", genre:"트로트", name:"주현미 32곡", chip:"1:43:24" },
+    { videoId:"agaSvr9k40I", genre:"트로트", name:"현철 20곡", chip:"1:03:31" },
+    { videoId:"hpj6QL1ij58", genre:"트로트", name:"송대관 히트곡", chip:"36:51" },
+    { videoId:"kiEE7hgstJA", genre:"트로트", name:"남진 히트곡", chip:"49:09" },
+    { videoId:"ukbX6sF3qw8", genre:"트로트", name:"김연자 1시간", chip:"1:04:23" },
+    { videoId:"5WN1T4nQSL0", genre:"트로트", name:"베스트 트로트 35곡", chip:"1:56:27" },
+    { videoId:"Ztz6GWaTJHc", genre:"트로트", name:"태진아·송대관 히트곡", chip:"43:18" },
 
-    /* 옛가요·가요무대 */
-    { videoId:"5olxivhixo4", genre:"옛가요", name:"가요무대 30주년 특집", chip:"1:39:19" },
-    { videoId:"elp0hiGge8o", genre:"옛가요", name:"가요무대 1000회 특집", chip:"1:28:28" },
-    { videoId:"e-gvN91GqIo", genre:"옛가요", name:"가요무대 애창곡 베스트 50", chip:"58:02" },
-    { videoId:"A46adNi9XgE", genre:"옛가요", name:"가요무대 100회 특집", chip:"1:12:58" },
-    { videoId:"t065scxtqRc", genre:"옛가요", name:"가요무대 설특집 몰아보기", chip:"4:03:52" },
-    { videoId:"TpKRBKiHKcY", genre:"옛가요", name:"혜은이 노래 모음", chip:"1:15:52" },
-    { videoId:"BTlKbjdqzUI", genre:"옛가요", name:"이미자 노래인생 50년", chip:"1:28:51" },
-    { videoId:"BLvlldNPUdE", genre:"옛가요", name:"이미자 35주년 콘서트", chip:"50:40" },
-    { videoId:"yE3lf8UMz8c", genre:"옛가요", name:"가요무대 87 송년특집", chip:"1:30:21" },
-    { videoId:"YmETTBBCaDo", genre:"옛가요", name:"가요무대 5주년 메들리", chip:"1:30:41" },
+    /* 옛가요 */
+    { videoId:"oNQ885w3NMA", genre:"옛가요", name:"배호 오리지널 힛송", chip:"37:36" },
+    { videoId:"9JFgoGJiEcQ", genre:"옛가요", name:"김추자 골든 힛송", chip:"53:03" },
+    { videoId:"l7VMNd7OjUs", genre:"옛가요", name:"문주란 골든 히트", chip:"47:17" },
+    { videoId:"DPeCpvA_24c", genre:"옛가요", name:"이미자 34곡", chip:"1:51:11" },
+    { videoId:"d3R63I9gEFc", genre:"옛가요", name:"현인 골든", chip:"1:08:52" },
+    { videoId:"IoHUYnljoI4", genre:"옛가요", name:"패티김 베스트 18곡", chip:"59:09" },
 
-    /* 7080·포크 */
-    { videoId:"0wJOsCLfO4s", genre:"7080", name:"7080 옛날 감성 명곡", chip:"55:30" },
-    { videoId:"K3kr-rC6b6g", genre:"7080", name:"8090 명곡 모음", chip:"44:22" },
-    { videoId:"iuDDKeuTeCw", genre:"7080", name:"조용필 40주년 콘서트", chip:"1:58:31" },
-    { videoId:"QlYamlgcNx0", genre:"7080", name:"8090 감성 플레이리스트", chip:"1:51:32" },
-    { videoId:"LUutkrVGpo0", genre:"7080", name:"콘서트 7080 다시 듣는 무대", chip:"1:25:45" },
-    { videoId:"1WhGI9srcD4", genre:"7080", name:"콘서트 7080 혜은이·민해경", chip:"59:55" },
-    { videoId:"HSoshhfStCk", genre:"7080", name:"열린음악회 7080 그룹사운드", chip:"1:18:27" },
-    { videoId:"-uMfD9AkpjI", genre:"7080", name:"열린음악회 포크 콘서트", chip:"1:16:25" },
-    { videoId:"ysuX6Yh1JPI", genre:"7080", name:"강촌사람들 세시봉 콘서트", chip:"1:03:27" },
-    { videoId:"uhNqsqRib_E", genre:"7080", name:"박인희 콘서트 7080+", chip:"1:11:34" },
+    /* 7080 */
+    { videoId:"19FlqiyplIs", genre:"7080", name:"김광석 다시 부르기 1", chip:"57:26" },
+    { videoId:"wwiWitiwdso", genre:"7080", name:"김광석 다시 부르기 2", chip:"46:18" },
+    { videoId:"u02P33Stjjk", genre:"7080", name:"유재하 1집 전곡", chip:"42:48" },
+    { videoId:"9r_ypjuXxR8", genre:"7080", name:"이선희 1집 전곡", chip:"43:14" },
+    { videoId:"kskYgG9t3EA", genre:"7080", name:"조용필 1집 전곡", chip:"36:40" },
+    { videoId:"rb52LNPOwo0", genre:"7080", name:"이문세 26곡", chip:"1:44:58" },
+    { videoId:"QlYamlgcNx0", genre:"7080", name:"8090 명곡 플레이리스트", chip:"1:51:31" },
+    { videoId:"0wJOsCLfO4s", genre:"7080", name:"7080 감성 명곡", chip:"55:30" },
+    { videoId:"K3kr-rC6b6g", genre:"7080", name:"8090 명곡 모음", chip:"44:23" },
 
-    /* 찻집·다방 */
-    { videoId:"P8L0ZSl4faQ", genre:"찻집", name:"무교동 음악다방 무대", chip:"47:48" },
-    { videoId:"W3aclydMglw", genre:"찻집", name:"쎄시봉 포크 거장들의 무대", chip:"37:13" },
-    { videoId:"B3JHC02xnkA", genre:"찻집", name:"쎄시봉 청춘의 마지막 무대", chip:"46:08" },
-    { videoId:"6JTE3Rw1I3E", genre:"찻집", name:"추억의 빅콘서트", chip:"1:27:08" },
+    /* 찻집 */
+    { videoId:"tv92cbkDge0", genre:"찻집", name:"송창식 노래모음", chip:"54:12" },
+    { videoId:"5QY4Iy0BSVA", genre:"찻집", name:"7080 통기타 포크 33곡", chip:"1:58:38" },
+    { videoId:"SEPc8uBm0ig", genre:"찻집", name:"양희은 1985 앨범", chip:"39:16" },
+    { videoId:"75_Q_v7wXf4", genre:"찻집", name:"양희은 노래모음", chip:"1:35:22" },
+    { videoId:"QZVQAd2CYqM", genre:"찻집", name:"이선희 베스트 20곡", chip:"1:19:03" },
+    { videoId:"fi-OKAIHKqE", genre:"찻집", name:"양희은 고운노래 3집", chip:"30:48" },
 
-    /* 올드팝·경음악 */
-    { videoId:"AOkps8QJhiw", genre:"올드팝", name:"케니지 색소폰 연주모음", chip:"2:45:15" },
-    { videoId:"mGUF9FcBeMc", genre:"올드팝", name:"김현진 색소폰 라이브카페", chip:"1:26:07" },
-    { videoId:"EkU9TQJIRXs", genre:"올드팝", name:"그 시절 라디오 연주곡", chip:"1:01:34" },
+    /* 카페 */
+    { videoId:"0paiKwS-Ngs", genre:"카페", name:"카페 음악 1집 (연주)", chip:"58:25" },
+    { videoId:"5i1-peuaUUQ", genre:"카페", name:"무드음악 1집 (연주)", chip:"56:39" },
+    { videoId:"Ui5pyF5mK-U", genre:"카페", name:"김현식 노래모음", chip:"1:13:57" },
+    { videoId:"UbYuwP8b4_c", genre:"카페", name:"조덕배 노래모음", chip:"56:22" },
+    { videoId:"_raz9Xa0jnA", genre:"카페", name:"변진섭 노래모음", chip:"1:03:30" },
+    { videoId:"Movm5LousS0", genre:"카페", name:"김동률 베스트 앨범 전곡", chip:"1:51:42" },
+    { videoId:"bnVzfZILNZk", genre:"카페", name:"8090 가요 피아노", chip:"10:04:30" },
+    { videoId:"wF8tA-CkmFo", genre:"카페", name:"전람회 2집 전곡", chip:"40:20" },
+
+    /* 올드팝 */
     { videoId:"H7BJ2DYDl_I", genre:"올드팝", name:"아름다운 연주곡 20선", chip:"1:12:01" },
-    { videoId:"MYZDkzfs5Oo", genre:"올드팝", name:"영화 OST 피아노 연주", chip:"4:02:07" }
+    { videoId:"MYZDkzfs5Oo", genre:"올드팝", name:"영화 OST 피아노 연주", chip:"4:02:07" },
+    { videoId:"EkU9TQJIRXs", genre:"올드팝", name:"그 시절 라디오 연주곡", chip:"1:01:33" },
+    { videoId:"zsVuOvccp3I", genre:"올드팝", name:"추억의 팝송 77곡", chip:"3:44:52" }
   ];
 
-  var GENRES = ["찻집", "7080", "옛가요", "트로트", "올드팝"];
+  var GENRES = ["트로트", "카페", "7080", "옛가요", "찻집", "올드팝"];
+  // 12칸에 장르별로 최소 몇 곡을 넣을지 (트로트·카페를 넉넉히)
+  var QUOTA = { "트로트":3, "카페":3, "7080":2, "옛가요":2, "찻집":1, "올드팝":1 };
   var SHOW = 12;
   var grid = document.getElementById("grid");
   var nowBar = document.getElementById("nowBar");
@@ -392,16 +399,27 @@
     return a;
   }
 
-  // 장르가 골고루 섞이도록 장르별로 돌아가면서 12편을 고른다.
+  // 트로트·카페를 넉넉히 넣고, 나머지 장르는 돌아가며 골고루 채운다.
   function pickSet(excludeIds){
     var pool = SONGS.filter(function(s){ return excludeIds.indexOf(s.videoId) < 0; });
     if (pool.length < SHOW) pool = SONGS.slice();
+
     var queues = {};
     GENRES.forEach(function(g){
       queues[g] = shuffled(pool.filter(function(s){ return s.genre === g; }));
     });
-    var order = shuffled(GENRES);
+
     var out = [];
+    // 1) 장르별 최소 곡수 먼저 채운다 (트로트 3 · 카페 3)
+    GENRES.forEach(function(g){
+      var want = QUOTA[g] || 0;
+      while (want > 0 && queues[g].length && out.length < SHOW){
+        out.push(queues[g].shift());
+        want--;
+      }
+    });
+    // 2) 남은 자리는 장르를 돌아가며 채운다
+    var order = shuffled(GENRES);
     while (out.length < SHOW){
       var progressed = false;
       for (var i = 0; i < order.length && out.length < SHOW; i++){
@@ -410,6 +428,7 @@
       }
       if (!progressed) break;
     }
+    // 3) 그래도 모자라면 남은 곡에서 채운다
     if (out.length < SHOW){
       var used = out.map(function(s){ return s.videoId; });
       var rest = shuffled(pool.filter(function(s){ return used.indexOf(s.videoId) < 0; }));
